@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EmotionSense | AI Face Emotion Recognition</title>
+    <meta name="description" content="Real-time face emotion detection powered by AI.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.12/dist/face-api.min.js"></script>
+    <script defer src="app.js"></script>
+</head>
+
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-orb bg-orb-1"></div>
+        <div class="bg-orb bg-orb-2"></div>
+        <div class="bg-orb bg-orb-3"></div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+            </div>
+            <h2 class="loading-title">EmotionSense</h2>
+            <p class="loading-text">Loading AI Models...</p>
+            <div class="loading-progress">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app hidden">
+        <div class="main-layout">
+            <!-- Left: Camera Section -->
+            <div class="camera-section">
+                <header class="top-header">
+                    <h1 class="app-name">EmotionSense</h1>
+                    <p class="app-tagline">AI-Powered Emotion Detection</p>
+                </header>
+
+                <!-- EXTRA LARGE Circular Camera -->
+                <div class="camera-circle-container">
+                    <div class="camera-ring">
+                        <div class="camera-ring-inner"></div>
+                    </div>
+
+                    <div class="camera-circle">
+                        <video id="video" autoplay muted playsinline></video>
+                        <canvas id="overlay"></canvas>
+
+                        <div class="camera-placeholder" id="camera-placeholder">
+                            <div class="placeholder-content">
+                                <div class="placeholder-icon">📷</div>
+                                <p>Tap to start camera</p>
+                            </div>
+                        </div>
+
+                        <div class="status-indicator" id="camera-status">
+                            <span class="status-dot"></span>
+                            <span class="status-text">LIVE</span>
+                        </div>
+
+                        <button id="toggle-landmarks" class="icon-btn active" title="Toggle Face Tracking">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <circle cx="9" cy="10" r="1" />
+                                <circle cx="15" cy="10" r="1" />
+                                <path d="M9 15c1 1 4 1 6 0" />
+                            </svg>
+                        </button>
+
+                        <div class="emotion-overlay" id="emotion-overlay">
+                            <div class="emotion-overlay-item" data-emotion="happy">
+                                <span class="overlay-emoji">😊</span>
+                                <span class="overlay-percent">0%</span>
+                            </div>
+                            <div class="emotion-overlay-item" data-emotion="sad">
+                                <span class="overlay-emoji">😢</span>
+                                <span class="overlay-percent">0%</span>
+                            </div>
+                            <div class="emotion-overlay-item" data-emotion="angry">
+                                <span class="overlay-emoji">😠</span>
+                                <span class="overlay-percent">0%</span>
+                            </div>
+                            <div class="emotion-overlay-item" data-emotion="surprised">
+                                <span class="overlay-emoji">😲</span>
+                                <span class="overlay-percent">0%</span>
+                            </div>
+                            <div class="emotion-overlay-item" data-emotion="neutral">
+                                <span class="overlay-emoji">😐</span>
+                                <span class="overlay-percent">0%</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="emotion-badge" id="dominant-emotion">
+                        <span class="emotion-emoji" id="dominant-emoji">😐</span>
+                        <div class="emotion-info">
+                            <span class="emotion-name" id="dominant-name">Neutral</span>
+                            <span class="emotion-confidence" id="confidence-badge">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bottom-controls">
+                    <div class="action-buttons">
+                        <button id="start-btn" class="capture-btn">
+                            <div class="capture-btn-inner"></div>
+                        </button>
+                        <button id="stop-btn" class="stop-btn hidden">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+                                <rect x="6" y="6" width="12" height="12" rx="2" />
+                            </svg>
+                        </button>
+                    </div>
+                    <p class="bottom-hint" id="bottom-hint">Tap to start camera</p>
+                </div>
+            </div>
+
+            <!-- Right: Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2 class="sidebar-title">📊 Recent Emotions</h2>
+                </div>
+                <div class="sidebar-content" id="history-container">
+                    <p class="sidebar-empty">Emotions will appear here as detected...</p>
+                </div>
+            </aside>
+        </div>
+    </div>
+</body>
+
+</html>
